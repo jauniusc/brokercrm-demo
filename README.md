@@ -8,8 +8,7 @@ broker).
 
 ### 👉 [Live demo: brokercrm-demo.vercel.app](https://brokercrm-demo.vercel.app)
 
-Sign in with one click as the owner, the admin or a broker. All data is fake
-and is reset every night.
+Sign in with one click as the owner, the admin or a broker.
 
 > This is the public demo edition of a system that a real estate agency uses
 > in production. In demo mode the AI features, e-mail and Google Calendar
@@ -69,9 +68,3 @@ npm run lint
 npm test        # unit tests + row-level security tests on PGlite
 npm run build
 ```
-
-## How it was built
-
-Built by Jaunius Čibiras with AI coding agents (Claude Code, Cursor). I
-defined the product and its features together with the agency that uses
-it, directed and reviewed the implementation, and run it in production.
