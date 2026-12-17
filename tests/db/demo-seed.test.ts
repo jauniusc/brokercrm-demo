@@ -40,7 +40,7 @@ describe("demo seed", () => {
     expect(await count(db, "org_memberships")).toBe(4);
     expect(await count(db, "listings")).toBe(8);
     expect(await count(db, "clients")).toBe(10);
-    expect(await count(db, "tasks")).toBe(9);
+    expect(await count(db, "tasks")).toBe(10);
     expect(await count(db, "deals")).toBe(3);
     expect(await count(db, "buyer_requirements")).toBe(3);
     expect(await count(db, "partners")).toBe(4);
@@ -60,6 +60,11 @@ describe("demo seed", () => {
     expect(ownerSees.length).toBe(10);
     expect(brokerSees.length).toBeGreaterThan(0);
     expect(brokerSees.length).toBeLessThan(10);
+  });
+
+  it("leaves no activity entries without an author", async () => {
+    const { rows } = await db.query("select id from public.activity_log where actor_id is null");
+    expect(rows.length).toBe(0);
   });
 
   it("has a public share link for one listing", async () => {

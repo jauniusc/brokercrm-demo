@@ -263,6 +263,8 @@ begin
       ((v_day - 2 + time '09:00') at time zone 'Europe/Vilnius'), null, 'done', 'low', null, l3, p2, null, null, 'short', null),
     (gen_random_uuid(), v_org, v_broker2, array[v_broker2], 'Kadastriniai matavimai: Avižienių sklypas', null,
       ((v_day + 8 + time '13:00') at time zone 'Europe/Vilnius'), null, 'todo', 'medium', c5, l5, p4, null, 'Avižienių k.', 'long', null),
+    (gen_random_uuid(), v_org, v_owner, array[v_owner], 'Skambutis: UAB „Demo Statyba“ dėl naujo projekto', 'Aptarti, kada pradės pardavimus Pašilaičiuose.',
+      ((v_day + time '16:00') at time zone 'Europe/Vilnius'), ((v_day + time '16:30') at time zone 'Europe/Vilnius'), 'todo', 'medium', c10, null, null, 'call', null, 'short', 15),
     (gen_random_uuid(), v_org, v_owner, array[]::uuid[], 'Atnaujinti kainas pasyviems objektams', 'Peržiūrėti visus pasyvius objektus prieš pavasarį.',
       ((v_day + 10 + time '09:00') at time zone 'Europe/Vilnius'), null, 'todo', 'low', null, null, null, null, null, 'long', null);
 
@@ -279,6 +281,10 @@ begin
     (v_org, 'listing', l1::text, v_broker, 'Savininkas sutinka nuleisti kainą iki 124 900 €.', now() - interval '2 days'),
     (v_org, 'client', c1::text, v_broker, 'Paskolos patvirtinimas galioja iki mėnesio pabaigos.', now() - interval '1 day'),
     (v_org, 'task', t1::text, v_owner, 'Primink, kad kaimynai daro remontą: geriau apžiūra po 10 val.', now() - interval '3 hours');
+
+  -- Setting up the profiles above ran without a signed-in user, which the
+  -- activity feed would show as "former member" entries: drop those.
+  delete from public.activity_log where org_id = v_org and actor_id is null;
 
   perform set_config('request.jwt.claim.sub', '', true);
 end
